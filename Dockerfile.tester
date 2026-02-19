@@ -1,0 +1,7 @@
+FROM gcc:14-bookworm
+WORKDIR /app
+COPY tester_linda.cpp /app/tester_linda.cpp
+COPY scripts/run_tester_all.sh /app/run_tester_all.sh
+RUN g++ -std=c++17 /app/tester_linda.cpp -o /app/tester_linda
+RUN chmod +x /app/run_tester_all.sh
+CMD ["/app/run_tester_all.sh"]

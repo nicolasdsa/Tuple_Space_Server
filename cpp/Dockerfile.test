@@ -1,0 +1,8 @@
+FROM gcc:14-bookworm
+WORKDIR /app
+COPY cpp /app
+RUN apt-get update && apt-get install -y --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*
+RUN rm -rf /app/build
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+    && cmake --build build --target tuple_space_test
+CMD ["/app/build/tuple_space_test"]

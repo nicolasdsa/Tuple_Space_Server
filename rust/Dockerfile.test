@@ -1,0 +1,4 @@
+FROM rust:bookworm
+WORKDIR /app
+COPY rust /app
+CMD ["cargo", "test", "--", "--nocapture"]

@@ -1,0 +1,66 @@
+services:
+  cpp-server:
+    build:
+      context: .
+      dockerfile: cpp/Dockerfile
+    environment:
+      LINDA_PORT: "55001"
+    ports:
+      - "55001:55001"
+
+  go-server:
+    build:
+      context: .
+      dockerfile: go/Dockerfile
+    environment:
+      LINDA_PORT: "55002"
+    ports:
+      - "55002:55002"
+
+  rust-server:
+    build:
+      context: .
+      dockerfile: rust/Dockerfile
+    environment:
+      LINDA_PORT: "55003"
+    ports:
+      - "55003:55003"
+
+  elixir-server:
+    build:
+      context: .
+      dockerfile: elixir/Dockerfile
+    environment:
+      LINDA_PORT: "55004"
+    ports:
+      - "55004:55004"
+
+  cpp-unit:
+    build:
+      context: .
+      dockerfile: cpp/Dockerfile.test
+
+  go-unit:
+    build:
+      context: .
+      dockerfile: go/Dockerfile.test
+
+  rust-unit:
+    build:
+      context: .
+      dockerfile: rust/Dockerfile.test
+
+  elixir-unit:
+    build:
+      context: .
+      dockerfile: elixir/Dockerfile.test
+
+  tester:
+    build:
+      context: .
+      dockerfile: Dockerfile.tester
+    depends_on:
+      - cpp-server
+      - go-server
+      - rust-server
+      - elixir-server
